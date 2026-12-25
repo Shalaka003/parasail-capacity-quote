@@ -1,36 +1,31 @@
-# Commitment simulator · Parasail
+# Parasail · When does a GPU reservation pay off?
 
-**Price the idle hours before reserving GPUs.** An infrastructure buyer can test a fixed commitment against demand they can actually use. The quote keeps unused capacity visible.
+**Associate, Strategic Finance**
 
-[Open the interactive concept](https://shalaka003.github.io/parasail-capacity-quote/) · [One-page proposal](brief.pdf) · [Product reference](https://www.parasail.io/)
+A supplier wants a $15,000 monthly minimum for 10,000 GPU hours. At $2 per flexible hour, the two offers tie at 7,500 hours.
 
-![Interactive preview of Commitment simulator](preview.png)
+[Open the demo](https://shalaka003.github.io/parasail-capacity-quote/) · [One-page brief](brief.pdf) · [Product context](https://www.parasail.io/product)
 
-## Try both paths
+![Monthly supplier quote](preview.png)
 
-Start in **H100 pool · Monthly quote**. These examples use simulated records.
+## Try each scenario
 
-| Choose | Expected behavior |
-| --- | --- |
-| Keep usage pricing | At $2 per hour the flexible bill is $14,000. A $15,000 commitment costs $1,000 more. |
-| Compare commitment | At 8,000 hours flexible use costs $16,000. A $15,000 commitment saves $1,000 if that capacity is usable. |
+- **7,000** • Stay flexible. The minimum adds $1,000 to this month’s bill.
+- **7,500** • Same cost. Keep flexibility unless guaranteed availability has measurable value.
+- **8,000** • Reservation saves $1,000. Confirm the capacity is usable in the required region before negotiating.
 
-Open **Explore the model** to inspect the underlying scenarios. You can change inputs and replay the decision without affecting a real account.
+## The Ask
 
-## Design rationale
+Approve a replay of four weeks of demand before committing capital. Sourcing and Finance would lead validation. Build approval stays separate.
 
-At the quoted rates the commitment breaks even at 7,500 hours. I’d check accelerator type, region, uptime, pricing above the minimum and delivery dates with each provider before comparing quotes. Negative cost differences are savings.
+These are fictional supplier terms for sourcing capacity. The model charges the reserved rate on all hours above the minimum.
 
-## Pilot and rollback
+At 60% odds of 7,000 hours and 40% odds of 8,000, reserving costs $200 more on average. Replace these assumptions with demand by region and GPU type.
 
-**Primary measure** · Realized cost per utilized GPU hour
+**Go / no-go** Negotiate only if the downside forecast beats flexible spend, at least 99% of requested hours are delivered and Finance confirms terms. Otherwise keep usage pricing.
 
-Replay four weeks of provider records by GPU type. Compare spend per usable hour, including unused capacity. Ask Finance to verify the minimum against invoices. Reopen negotiations if demand falls below break-even or capacity fails testing.
+**Outcome** Total spend per usable GPU hour
 
-## Run locally
+At L&T Semiconductor Technologies, I compared quotes from six or more vendors against budget, performance and delivery constraints.
 
-Download the repository and open `index.html` in a browser. The preview and `sandbox.html` work without dependencies, accounts, API keys or a build step. Open the proposal from the preview to inspect the experiment design. Reload to reset local state.
-
-## Scope
-
-Independent product exploration by [Shalaka Deshpande](https://github.com/Shalaka003). The examples illustrate a hypothesis. They do not report company performance or imply an affiliation with Parasail. No production connections, transactions or live writes.
+Independent proposal by [Shalaka Deshpande](https://www.linkedin.com/in/shalaka3/). All examples and thresholds are illustrative. Open index.html locally. The [sandbox](sandbox.html) uses simulated inputs only.

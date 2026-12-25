@@ -4,23 +4,23 @@
 @media(max-width:680px){main{padding:16px}.grid{grid-template-columns:1fr}article{padding:16px}button{padding:11px}header{align-items:flex-start}h1{margin-top:22px}.lead{font-size:16px}}
 @page{size:letter;margin:.58in}
 @media print{details{display:none}body{background:white;font-size:11.5pt;line-height:1.42}main{padding:0}nav,#lab{display:none}#memo[hidden],#memo{display:block!important}h1{font-size:32pt;margin-top:26px}.lead{font-size:13pt}#memo h2{font-size:14pt;margin:18px 0 5px}#memo p{margin:4px 0 15px}header,footer{font-size:10pt}footer{margin-top:25px}small{font-size:9pt}}
-.parameter{justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:6px;margin:8px 0}.parameter input{width:98px;height:32px;border:1px solid #8695a4;border-radius:5px;font:inherit;text-align:right;padding-right:5px}@media print{.onlyweb{display:none}} @media screen{body{--a:#17172b;background:#f6f8fb}h1{font:650 clamp(30px,4vw,44px)/1.1 system-ui}article{box-shadow:0 6px 24px #1020430a}button{border-radius:8px}}</style>
+.parameter{justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:6px;margin:8px 0}.parameter input{width:98px;height:32px;border:1px solid #8695a4;border-radius:5px;font:inherit;text-align:right;padding-right:5px}@media print{.onlyweb{display:none}} @media screen{body{--a:#17172b;background:#f6f8fb}h1{font:650 clamp(30px,4vw,44px)/1.1 system-ui}article{box-shadow:0 6px 24px #1020430a}button{border-radius:8px}}@media screen{body{--a:#5941a0}small{text-transform:none;letter-spacing:.02em}button,input,select{accent-color:var(--a)}:focus-visible{outline:3px solid #347dc7;outline-offset:3px}}</style>
 <main><header><div><a href="index.html">← Commitment simulator</a></div><nav><a href="#demo">Try it</a><a href="#brief">Pilot brief</a></nav></header>
 <h1>When is a cheaper GPU quote too expensive?</h1><p class=lead>A supplier offers a lower rate in return for a minimum commitment. Compare the bill at actual demand before negotiating capacity.</p>
 <div id=lab></div>
 <section id=memo hidden><small>Independent proposal &nbsp; / &nbsp; simulated case</small>
 <h2>Where I’d start</h2><p>At the quoted rates the commitment breaks even at 7,500 hours. I’d check accelerator type, region, uptime, pricing above the minimum and delivery dates with each provider before comparing quotes. Negative cost differences are savings.</p>
-<h2>The decision</h2><table style="width:100%;font-size:0.88em;border-collapse:collapse;text-align:left;margin:10px 0"><tr><th>Illustrative inputs</th><th>Base</th><th>Demand falls</th><th>High demand</th></tr><tr style="border-top:1px solid #ccc"><td>Minimum hours</td><td>10000</td><td>10000</td><td>10000</td></tr><tr style="border-top:1px solid #ccc"><td>Used hours</td><td>7000</td><td>4800</td><td>9100</td></tr><tr style="border-top:1px solid #ccc"><td>Committed cents per hour</td><td>150</td><td>150</td><td>150</td></tr><tr style="border-top:1px solid #ccc"><td>Flexible cents per hour</td><td>200</td><td>200</td><td>200</td></tr></table><p>In the “Base” scenario, the model shows 1000 extra dollars on commitment. Keep flexible terms.  The “Demand falls” case yields 5400 extra dollars on commitment. Keep flexible terms.</p>
+<h2>The decision</h2><table style="width:100%;font-size:0.88em;border-collapse:collapse;text-align:left;margin:10px 0"><tr><th>Illustrative inputs</th><th>Base</th><th>Demand falls</th><th>High demand</th></tr><tr style="border-top:1px solid #ccc"><td>Minimum hours</td><td>10000</td><td>10000</td><td>10000</td></tr><tr style="border-top:1px solid #ccc"><td>Used hours</td><td>7000</td><td>4800</td><td>9100</td></tr><tr style="border-top:1px solid #ccc"><td>Committed cents per hour</td><td>150</td><td>150</td><td>150</td></tr><tr style="border-top:1px solid #ccc"><td>Flexible cents per hour</td><td>200</td><td>200</td><td>200</td></tr></table><p>In the “Base” scenario, the model shows 1000 USD vs. flexible spend. Keep flexible terms.  The “Demand falls” case yields 5400 USD vs. flexible spend. Keep flexible terms.</p>
 <h2>How I’d test it</h2><p>Replay four weeks of provider records by GPU type. Compare spend per usable hour, including unused capacity. Ask Finance to verify the minimum against invoices. Reopen negotiations if demand falls below break-even or capacity fails testing.</p>
 
-<a href="https://www.parasail.io/">Context ↗</a> <details><summary>Reproduce in SQLite</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">-- SQLite · synthetic scenarios, one row per case
+<a href="https://www.parasail.io/product">Context ↗</a> <details><summary>Reproduce in SQLite</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">-- SQLite · synthetic scenarios, one row per case
 -- a, b, c, d = Minimum hours,Used hours,Committed cents per hour,Flexible cents per hour
 WITH inputs(scenario,a,b,c,d) AS (VALUES
 (&#x27;Base&#x27;,10000,7000,150,200),
 (&#x27;Demand falls&#x27;,10000,4800,150,200),
 (&#x27;High demand&#x27;,10000,9100,150,200)),
 results AS (SELECT *, max(a,b)*c/100-b*d/100 AS v FROM inputs)
-SELECT scenario,round(v,2) AS metric, CASE WHEN v&lt;0 THEN &#x27;Negotiate a reservation&#x27; ELSE &#x27;Keep flexible terms&#x27; END AS decision FROM results;</pre></details></section>
+SELECT scenario,round(v,2) AS metric, CASE WHEN v&lt;0 THEN &#x27;Review reservation terms&#x27; ELSE &#x27;Keep flexible terms&#x27; END AS decision FROM results;</pre></details></section>
 <footer><a href="index.html">← Feature preview</a>Independent concept · Simulated data</footer></main>
 <script>
 const lab=document.querySelector('#lab'),memo=document.querySelector('#memo');
@@ -30,24 +30,45 @@ function check(id,s){return '<label><input type=checkbox id="'+id+'" '+(state[id
 function select(id,a){return '<select id="'+id+'">'+a.map(v=>'<option '+(state[id]==v?'selected':'')+'>'+v+'</option>').join('')+'</select>'}
 function bar(s,n,max,c='var(--a)'){return s+'<div class="bar"><i style="background:'+c+';width:'+Math.min(100,n/max*100)+'%"></i></div>'}
 function panel(title,content,metric,detail,decision,reason,cta,note,key='done'){
+if(editing){
+ const target=lab.querySelectorAll('article')[1];
+ target.querySelector('small').textContent=metric;
+ target.querySelector('p').innerHTML=detail;
+ target.querySelector('h2').textContent=decision;
+ target.querySelectorAll('p')[1].textContent=reason;
+ const noteEl=target.querySelector('aside');
+ if(noteEl){const button=document.createElement('button');button.id='next';button.dataset.key=key;button.textContent=cta;noteEl.replaceWith(button)}
+ return
+}
 lab.innerHTML='<div class="grid"><article><small>'+title+'</small>'+content+'</article><article aria-live="polite"><small>'+metric+'</small><p>'+detail+'</p><h2>'+decision+'</h2><p>'+reason+'</p>'+(state.done?'<aside tabindex="-1">'+note+'</aside>':'<button id="next" data-key="'+key+'">'+cta+'</button>')+' <button id="reset">Replay</button></article></div>'}
 function draw(){
 let rows=[["Base", "10000", "7000", "150", "200"], ["Demand falls", "10000", "4800", "150", "200"], ["High demand", "10000", "9100", "150", "200"]], labels=["Minimum hours", "Used hours", "Committed cents per hour", "Flexible cents per hour"];
  let nums=rows[choice].slice(1).map((x,i)=>Number(state['v'+i]??x)),[a,b,c,d]=nums;
- let valid=nums.every((x,i)=>Number.isSafeInteger(x)&&x>=0&&x<=1000000&&state['v'+i]!=='')&&a>0&&!(false);
- let v=Math.max(a,b)*c/100-b*d/100,ok=v<0;
- panel('Scenario inputs',tabs(rows.map(r=>r[0]))+labels.map((s,i)=>'<label class="parameter">'+'abcd'[i]+' · '+s+'<input aria-label="'+s+'" type=number id="v'+i+'" min="0" max="1000000" value="'+(state['v'+i]??nums[i])+'"></label>').join('')+'<small>Change a value and press Tab</small>',
- valid?'Estimated result':'Check inputs', valid?'<b style="font-size:26px">'+Number(v.toFixed(2))+'</b> extra dollars on commitment':'Use whole counts. The first input must be positive and all counts must reconcile.',
- valid?(ok?'Negotiate a reservation':'Keep flexible terms'):'Decision paused',valid?('Calculation · '+'max(a,b) × c ÷ 100-b × d ÷ 100'+'<br>Proceed when '+ 'result &lt; 0'):'Replay to restore the example.',
+ let valid=nums.every((x,i)=>Number.isSafeInteger(x)&&x>=0&&x<=1000000&&state['v'+i]!=='')&&a>0&&c>0&&d>0;
+ let v=(Math.max(a,b)*c-b*d)/100,ok=v<0;
+ panel('Scenario inputs',tabs(rows.map(r=>r[0]))+labels.map((s,i)=>'<label class="parameter">'+s+'<input aria-label="'+s+'" type=number id="v'+i+'" min="0" max="1000000" value="'+(state['v'+i]??nums[i])+'"></label>').join('')+'<small>Results update as you type</small>',
+ valid?'Estimated result':'Check inputs', valid?'<b style="font-size:26px">'+Number(v.toFixed(2))+'</b> USD vs. flexible spend':'Use whole counts. Minimum hours and rates must be positive and all counts must reconcile.',
+ valid?(v===0?'Same cost':ok?'Review reservation terms':'Keep flexible terms'):'Decision paused',valid?'Subtract flexible spend from the cost of the larger of used or minimum hours at the committed rate. Negative values favor reserving.':'Replay to restore the example.',
  'Show pilot plan','Replay four weeks of provider records by GPU type. Compare spend per usable hour, including unused capacity. Ask Finance to verify the minimum against invoices. Reopen negotiations if demand falls below break-even or capacity fails testing.')
 
 }
 function reset(){state={access:true,current:true,fresh:true,schema:true,slots:true};choice=0;draw()}
 lab.onclick=e=>{let t=e.target;if(t.tagName!='BUTTON')return;
 if(t.id==='reset'){reset();lab.querySelector('button').focus();return}
-if(t.dataset.i!=null){state={};choice=+t.dataset.i;state.done=state.lookup=state.resolve=false;draw();lab.querySelectorAll('button')[choice].focus();return}
+if(t.dataset.i!=null){state={access:state.access,current:state.current,slots:state.slots};choice=+t.dataset.i;state.done=state.lookup=state.resolve=false;draw();lab.querySelectorAll('button')[choice].focus();return}
 state[t.dataset.key]=true;draw();lab.querySelector('aside,#next').focus()}
-lab.onchange=e=>{let t=e.target;state[t.id]=t.type==='checkbox'?t.checked:t.value;state.done=false;draw();if(t.type!=="number")document.getElementById(t.id).focus()}
+let editing=false;
+lab.oninput=e=>{
+ const t=e.target;if(t.type!=='number')return;
+ state[t.id]=t.value;state.done=false;
+ editing=true;try{draw()}finally{editing=false}
+};
+lab.onchange=e=>{let t=e.target;if(t.type==='number')return;state[t.id]=t.type==='checkbox'?t.checked:t.value;state.done=false;draw();if(t.type!=="number")document.getElementById(t.id).focus()}
 function page(){let brief=location.hash==='#brief';lab.hidden=brief;memo.hidden=!brief;document.querySelectorAll('nav a').forEach((a,i)=>a.classList.toggle('on',!!i===brief))}
-onhashchange=page;reset();page()
+onhashchange=page;reset();page();
+const from=Number(new URLSearchParams(location.search).get('case')??-1);
+if(Number.isInteger(from)&&from>=0){
+ state.v1=['7000','7500','8000'][from];
+ draw();
+}
 </script></html>
